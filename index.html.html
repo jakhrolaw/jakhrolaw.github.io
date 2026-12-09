@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakhro Law Associates</title>
+<meta name="claude:search" content="A one-page study website for Pakistani law students with searchable, filterable summaries of landmark Supreme Court cases, a study notes shelf and an about section. Styled like a clean legal journal in deep green and brass. Also known as a law student blog, case notes site or LLB study portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: journal masthead, left-aligned reading column, case cards in a responsive grid */
+:root{--bg:#f4f5f2;--surface:#fff;--ink:#16221e;--muted:#5a6a64;--line:#d8ddd8;--accent:#0f5c4d;--brass:#a97a1f;--on-accent:#fff;--display:'Fraunces',Georgia,serif;--body:'Source Sans 3',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--surface:#16211d;--ink:#e8eee9;--muted:#9fb0a8;--line:#2a3a34;--accent:#4fc1a6;--brass:#d9a84a;--on-accent:#0b1210;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--surface:#16211d;--ink:#e8eee9;--muted:#9fb0a8;--line:#2a3a34;--accent:#4fc1a6;--brass:#d9a84a;--on-accent:#0b1210;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{font:700 22px var(--display);letter-spacing:.2px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--brass)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--accent)}
+</style>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#top">Jakhro<span>.</span> Law Associates</a>
+<nav aria-label="Sections"><a href="#cases">Case notes</a><a href="#shelf">Study shelf</a><a href="#about">About</a></nav>
+</div></header>
+
+<style>
+.hero{padding:44px 0 28px}
+.hero .eyebrow{margin:0 0 10px;font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.hero h1{font-size:clamp(30px,6vw,50px);max-width:18ch;font-weight:700}
+.hero p{max-width:60ch;color:var(--muted);font-size:19px;margin:16px 0 0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+.hero .meta b{color:var(--accent)}
+</style>
+<main id="top">
+<section class="wrap hero">
+<p class="eyebrow">Student branch of Jakhro Law Associates</p>
+<h1>Pakistani case law, made readable.</h1>
+<p>Plain-language summaries of landmark judgments, written by a law student for law students. Each note gives the issue, the decision and why it still matters in exams and in practice.</p>
+<div class="meta"><span><b id="count">57</b> case notes</span><span>Constitutional, contract, tort, criminal and company law</span><span>New notes added weekly</span></div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 22px}
+.tools input{flex:1 1 220px;min-width:0;padding:12px 14px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .tag{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:21px}
+.card .cite{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.card dd{margin:0;font-size:16px}
+.morebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;color:var(--muted);font-size:14px}
+.morebar [hidden]{display:none}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:6px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:18px;max-width:70ch}
+section.block{padding:30px 0}
+section.block>.wrap>h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
+</style>
+<section class="block" id="cases"><div class="wrap">
+<h2>Case notes</h2>
+<p class="lead">Search by name or topic, or filter by area of law.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search cases, e.g. Dosso, environment, Article 184" aria-label="Search case notes">
+<div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+</div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<div class="morebar"><span id="stat"></span><button class="chip" id="more" type="button">Show more</button></div>
+<p class="note">Starter notes for revision. English, Indian and US cases are included because they are taught in Pakistani LLB courses. Always read the reported judgment before citing a case in an assignment, moot or court. Educational content only, not legal advice.</p>
+</div></section>
+
+<style>
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:18px}
+.item p{margin:0;color:var(--muted);font-size:15px}
+.status{margin-top:auto;padding-top:10px;font:600 13px var(--body);color:var(--brass)}
+.sample{font-size:13px;color:var(--muted);margin-top:14px}
+</style>
+<section class="block" id="shelf"><div class="wrap">
+<h2>Study shelf</h2>
+<p class="lead">Revision packs for the first-year LLB syllabus. Titles are placeholders until each pack is finished.</p>
+<div class="shelf">
+<article class="item"><h3>Constitution of Pakistan, Part II</h3><p>Fundamental rights, Articles 8 to 28, with case law for each.</p><span class="status">In progress</span></article>
+<article class="item"><h3>Law of Contract Quick Notes</h3><p>Offer, acceptance, consideration and remedies in short revision sheets.</p><span class="status">Planned</span></article>
+<article class="item"><h3>Past Paper Breakdowns</h3><p>How to structure answers to the most repeated exam questions.</p><span class="status">Planned</span></article>
+<article class="item"><h3>Legal Writing Starter Kit</h3><p>Citation, IRAC and case-note templates you can reuse.</p><span class="status">Planned</span></article>
+</div>
+<p class="sample">Sample shelf. Edit the titles and add prices and a purchase link once your packs are ready.</p>
+</div></section>
+
+<style>
+.about{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:760px){.about{grid-template-columns:1.2fr 1fr}}
+.about p{margin:0 0 12px;max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
+.panel h3{font-size:19px;margin-bottom:8px}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:4px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+<section class="block" id="about"><div class="wrap">
+<h2>About</h2>
+<div class="about">
+<div>
+<p>This site is the student branch of Jakhro Law Associates, started in the first year of an LLB. Writing a case note is the fastest way to learn a judgment, so every note here doubles as revision.</p>
+<p>Notes follow one pattern: what the dispute was, what the court decided and why it matters. They stay short enough to read before a lecture.</p>
+<p>Founder: <strong>Hameedullah Jakhro</strong>, LLB student.</p>
+<p>To suggest a case, report a mistake or ask about study notes, email <a href="mailto:jakhrohameedjk@gmail.com"><strong>jakhrohameedjk@gmail.com</strong></a> or message on <a href="https://wa.me/923184435407" rel="noopener"><strong>WhatsApp: 0318 4435407</strong></a>.</p>
+</div>
+<aside class="panel"><h3>How the site works</h3>
+<ul><li>Free case notes for every student</li><li>Paid revision packs on the study shelf</li><li>Weekly newsletter on new judgments</li></ul></aside>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Student branch of Jakhro Law Associates, founded by Hameedullah Jakhro. For education only and not a substitute for advice from a licensed advocate.</div></footer>
+
+<script>
+function C(a,t,n,c,i,h,w){return{a:a,t:t,n:n,c:c,i:i,h:h,w:w}}
+var K="Constitutional law",CT="Contract law",TT="Law of torts",CR="Criminal law",CO="Company law";
+var CASES=[
+C(K,"Martial law","State v. Dosso","PLD 1958 SC 533","Did Ayub Khan's 1958 takeover lawfully replace the 1956 Constitution?","The Federal Court, applying Kelsen's theory, treated a successful revolution as a valid source of law.","The first use of the doctrine of necessity. Later courts rejected its reasoning."),
+C(K,"Martial law","Asma Jilani v. Government of the Punjab","PLD 1972 SC 139","Was Yahya Khan's martial law valid, and was Dosso rightly decided?","The Supreme Court held Dosso wrongly decided and Yahya Khan a usurper.","Core authority that courts can test the legality of a seizure of power."),
+C(K,"Martial law","Zafar Ali Shah v. Pervez Musharraf","PLD 2000 SC 869","Could the October 1999 military takeover be validated?","The Supreme Court validated it on the ground of state necessity, with conditions and a time limit for elections.","Shows the doctrine of necessity returning after Asma Jilani."),
+C(K,"Fundamental rights","Shehla Zia v. WAPDA","PLD 1994 SC 693","Could residents stop a grid station built in a residential area over health fears?","The Court read the right to life in Article 9 as including a healthy environment.","The usual authority for environmental rights as part of the right to life."),
+C(K,"Public interest","Benazir Bhutto v. Federation of Pakistan","PLD 1988 SC 416","Who may approach the Supreme Court directly under Article 184(3)?","The Court took a wide view of standing for matters of public importance and struck down limits on political party participation.","A key case on public interest litigation and locus standi."),
+C(K,"Executive power","Nawaz Sharif v. President of Pakistan","PLD 1993 SC 473","Was the National Assembly's dissolution under Article 58(2)(b) lawful?","The Supreme Court held the dissolution unlawful and restored the assembly and government.","A leading case on limits to the President's dissolution power."),
+C(K,"Executive power","Dr. Mobashir Hassan v. Federation of Pakistan","PLD 2010 SC 265","Was the National Reconciliation Ordinance 2007 constitutional?","The Supreme Court declared it void and unconstitutional.","Applied equality before law and the limits of ordinance-making power."),
+C(K,"Judicial review","Marbury v. Madison","5 US (1 Cranch) 137 (1803)","Can a court refuse to apply a law that contradicts the constitution?","The US Supreme Court held that it is the court's duty to say what the law is, and an unconstitutional law cannot stand.","The origin of judicial review, which Pakistani courts exercise under Article 199 and Article 184."),
+C(K,"Rule of law","Entick v. Carrington","(1765) 19 St Tr 1029","Could officers search a home and seize papers under a warrant from a Secretary of State?","No. The state needed clear legal authority for such an intrusion and had none.","Classic statement that the government may act only where the law allows."),
+C(K,"Basic structure","Kesavananda Bharati v. State of Kerala","AIR 1973 SC 1461","Is Parliament's power to amend the constitution unlimited?","Indian Supreme Court: Parliament may amend, but cannot destroy the constitution's basic structure.","Persuasive in Pakistani debates on limits to constitutional amendments."),
+C(K,"Martial law","Federation of Pakistan v. Maulvi Tamizuddin Khan","PLD 1955 FC 240","Was the Governor-General's dissolution of the first Constituent Assembly valid?","The Federal Court overturned the Sindh Chief Court's ruling on a technical point about the Governor-General's assent to laws.","Where Pakistan's constitutional crisis of 1954 and 1955 reached the courts."),
+C(K,"Martial law","Reference by the Governor-General","PLD 1955 FC 435","What happens to laws made without the Governor-General's assent after Tamizuddin?","The Federal Court allowed temporary validation on the ground of state necessity.","An early appearance of the doctrine of necessity."),
+C(K,"Judicial independence","Sindh High Court Bar Association v. Federation of Pakistan","PLD 2009 SC 879","Were the November 2007 emergency and the removal of judges lawful?","The Supreme Court held the 3 November 2007 actions unconstitutional and the removal of judges illegal.","Central to judicial independence and limits on emergency powers."),
+C(K,"Fundamental rights","Liaquat Hussain v. Federation of Pakistan","PLD 1999 SC 504","Could civilians be tried by military courts under the 1998 ordinance?","The Supreme Court held the military courts for civilians unconstitutional.","Protects the right to a fair trial before an independent judiciary."),
+C(K,"Fundamental rights","Pakistan Muslim League (N) v. Federation of Pakistan","PLD 2007 SC 642","Could the government stop Nawaz and Shahbaz Sharif from returning to Pakistan?","The Supreme Court held that citizens have a right to enter Pakistan, and the brothers could return.","Applies freedom of movement and citizenship rights."),
+C(CT,"Offer","Carlill v. Carbolic Smoke Ball Co","[1893] 1 QB 256","Was a newspaper promise of 100 pounds to anyone who used the smoke ball and still caught flu a binding offer?","Yes. It was a unilateral offer to the world, accepted by using the product as directed.","Leading case on advertisements, unilateral contracts and acceptance by conduct."),
+C(CT,"Offer","Partridge v. Crittenden","[1968] 1 WLR 1204","Was a small ad for wild birds an offer for sale?","No. The advertisement was only an invitation to treat, so the conviction was quashed.","Shows that ads are usually invitations to treat. Compare Carlill."),
+C(CT,"Offer","Pharmaceutical Society of Great Britain v. Boots Cash Chemists","[1953] 1 QB 401","In a self-service shop, is the display of goods an offer?","No. The customer makes the offer at the till and the cashier accepts it.","Explains when and where shop contracts are formed."),
+C(CT,"Offer","Fisher v. Bell","[1961] 1 QB 394","Was a flick knife in a shop window offered for sale?","No. A display in a window is an invitation to treat, so there was no offence.","Shows that criminal statutes use the contract law meaning of offer."),
+C(CT,"Acceptance","Hyde v. Wrench","(1840) 3 Beav 334","After a counter-offer was refused, could the buyer accept the original offer?","No. A counter-offer rejects and ends the original offer.","Distinguish a counter-offer from a mere request for information."),
+C(CT,"Acceptance","Felthouse v. Bindley","(1862) 11 CBNS 869","Could an uncle bind his nephew by saying he would treat silence as acceptance?","No. Silence cannot be acceptance, and the offeror cannot impose it.","Acceptance must be communicated by the offeree."),
+C(CT,"Acceptance","Entores v. Miles Far East Corp","[1955] 2 QB 327","Where is a contract made when acceptance is sent by telex?","Where the acceptance is received.","For instant communication the postal rule does not apply."),
+C(CT,"Acceptance","Adams v. Lindsell","(1818) 1 B & Ald 681","When is an acceptance by post complete?","When the letter is posted, even if it is delayed or lost.","The origin of the postal rule."),
+C(CT,"Offer","Dickinson v. Dodds","(1876) 2 Ch D 463","Could an offer be withdrawn after the offeror promised to keep it open?","Yes. A promise to keep it open was not binding, and Dodds learned of the sale from a reliable source.","An offer can be revoked before acceptance, even if the revocation reaches the offeree indirectly."),
+C(CT,"Consideration","Stilk v. Myrick","(1809) 2 Camp 317","Was a promise of extra wages to sailors who were already bound to sail enforceable?","No. Doing what you are already bound to do is not good consideration.","The pre-existing duty rule."),
+C(CT,"Consideration","Williams v. Roffey Bros & Nicholls","[1991] 1 QB 1","Was a promise of extra payment to a carpenter who was already bound to finish enforceable?","Yes. A practical benefit to the promisor can be good consideration.","Softens the rule in Stilk v. Myrick."),
+C(CT,"Consideration","Central London Property Trust v. High Trees House","[1947] KB 130","Could a landlord who accepted reduced rent during wartime later claim the full amount?","Not for that period. The landlord was prevented by promissory estoppel.","Promissory estoppel works as a shield, not a sword."),
+C(CT,"Intention","Balfour v. Balfour","[1919] 2 KB 571","Was a husband's promise to pay his wife monthly money legally binding?","No. Domestic agreements are presumed not to create legal relations.","Intention to create legal relations is an element of a contract."),
+C(CT,"Remedies","Hadley v. Baxendale","(1854) 9 Exch 341","Could a mill owner recover lost profits when a broken shaft was delivered late?","No. Damages cover losses arising naturally or foreseen by both parties.","The remoteness test, reflected in Section 73 of the Contract Act 1872."),
+C(CT,"Discharge","Taylor v. Caldwell","(1863) 3 B & S 826","What happens to a contract to hire a music hall that burns down before the event?","The contract was discharged because performance became impossible.","The root of frustration. See Section 56 of the Contract Act 1872."),
+C(CT,"Capacity","Mohori Bibee v. Dharmodas Ghose","(1903) 30 IA 114","Could a lender recover money after a minor's mortgage was cancelled?","No. A minor's agreement is void from the start, so there was nothing to enforce.","The Privy Council case behind Section 11 of the Contract Act 1872 in Pakistan."),
+C(TT,"Duty of care","Donoghue v. Stevenson","[1932] AC 562","Can a consumer sue a manufacturer for a snail found in a ginger beer bottle?","Yes. A manufacturer owes a duty of care to the ultimate consumer.","Introduced the neighbour principle and modern negligence."),
+C(TT,"Duty of care","Caparo Industries v. Dickman","[1990] 2 AC 605","When does a duty of care arise in a new situation?","When harm was foreseeable, there was proximity, and imposing a duty is fair, just and reasonable.","The three-part test used for new duty situations."),
+C(TT,"Breach","Bolton v. Stone","[1951] AC 850","Was a cricket club liable when a rare, hard hit ball injured a passer-by?","No. The risk was so small that a reasonable person would not take precautions.","Probability of harm affects the standard of care."),
+C(TT,"Breach","Blyth v. Birmingham Waterworks","(1856) 11 Exch 781","Was a water company negligent when a fire plug burst in an unusually severe frost?","No. It acted as a reasonable person would.","The classic definition of negligence."),
+C(TT,"Strict liability","Rylands v. Fletcher","(1868) LR 3 HL 330","Who pays when water escapes from a reservoir and floods a neighbour's mine?","The occupier who brought the water onto the land is liable for the escape, even without fault.","The rule on strict liability for dangerous things escaping from land."),
+C(TT,"Remoteness","Overseas Tankship v. Morts Dock (Wagon Mound No 1)","[1961] AC 388","Was a company liable for a fire caused by oil spilled in a harbour?","No. It is liable only for damage that was reasonably foreseeable.","Reasonable foreseeability governs remoteness."),
+C(TT,"Nervous shock","Bourhill v. Young","[1943] AC 92","Could a bystander who heard a road accident sue for nervous shock?","No. Harm to her was not reasonably foreseeable.","A claimant must be someone the defendant should foresee being harmed."),
+C(TT,"Misstatement","Hedley Byrne v. Heller & Partners","[1964] AC 465","Can a person be liable for a careless statement that causes financial loss?","Yes, if there is a special relationship, but here a disclaimer protected the bank.","Opened liability for negligent misstatement."),
+C(TT,"Trespass","Scott v. Shepherd","(1773) 2 Wm Bl 892","Who is liable when a lit firework is thrown and tossed onward until it injures someone?","The first person who threw it was liable for the injury.","Illustrates directness and unbroken chains of causation."),
+C(TT,"Professional negligence","Bolam v. Friern Hospital Management Committee","[1957] 1 WLR 582","What standard of care applies to a doctor?","A doctor is not negligent if acting as a responsible body of medical opinion would.","Standard test for professional skill in negligence."),
+C(TT,"Intentional harm","Wilkinson v. Downton","[1897] 2 QB 57","Is a person liable for a cruel prank that causes shock and illness?","Yes. Deliberately causing physical harm by a false statement is actionable.","Origin of the tort of intentionally causing harm."),
+C(TT,"Strict liability","M C Mehta v. Union of India","(1987) 1 SCC 395","Who is liable when a hazardous factory leaks toxic gas?","Indian Supreme Court: absolute liability, with no exceptions, for hazardous industries.","A persuasive step beyond Rylands v. Fletcher in South Asia."),
+C(CR,"Defences","R v. M'Naghten","(1843) 10 Cl & F 200","When does mental illness excuse a crime?","The defendant must have lacked understanding of the act or that it was wrong because of a disease of the mind.","The insanity test that still shapes law in South Asia."),
+C(CR,"Mens rea","R v. Cunningham","[1957] 2 QB 396","What does acting maliciously mean when a gas meter was ripped out and a neighbour was poisoned?","Intending the harm or knowingly taking an unjustified risk of it.","The basis of subjective recklessness."),
+C(CR,"Mens rea","R v. Woollin","[1999] 1 AC 82","When can a jury find intent to kill without a purpose to do so?","If death or serious harm was virtually certain and the defendant realised it.","Defines oblique intention."),
+C(CR,"Defences","R v. Dudley and Stephens","(1884) 14 QBD 273","Is necessity a defence to murder when survivors of a shipwreck kill to eat?","No. Necessity does not justify taking an innocent life.","The standard authority on necessity and murder."),
+C(CR,"Consent","R v. Brown","[1994] 1 AC 212","Does consent make serious violence lawful?","No. Consent is no defence to actual bodily harm in these circumstances.","Sets limits on consent as a defence."),
+C(CR,"Mens rea","R v. Latimer","(1886) 17 QBD 359","Is a person guilty when a blow meant for one person strikes another?","Yes. The intention transfers to the person actually harmed.","Explains transferred malice."),
+C(CR,"Causation","R v. White","[1910] 2 KB 124","Is a son guilty of murder when his mother died of heart failure after he poisoned her drink?","No for murder. His act did not cause her death, though he was guilty of attempt.","Shows the but-for test of causation."),
+C(CR,"Causation","R v. Smith","[1959] 2 QB 35","Does poor medical treatment break the chain of causation after a stabbing?","No, unless the original wound is merely the setting in which another cause operates.","The wound was still an operating and substantial cause."),
+C(CR,"Omission","R v. Miller","[1983] 2 AC 161","Is a person liable for fire when he fell asleep with a cigarette and did nothing after waking?","Yes. Failing to act after creating a danger can make a person liable.","A key case on liability for omissions."),
+C(CR,"Burden of proof","Woolmington v. DPP","[1935] AC 462","Who must prove guilt in a murder trial?","The prosecution must prove guilt beyond reasonable doubt.","The golden thread of the presumption of innocence."),
+C(CO,"Personality","Salomon v. A Salomon & Co Ltd","[1897] AC 22","Is a company separate from its owners?","Yes. A properly formed company is a separate legal person from its shareholders.","The foundation of company law."),
+C(CO,"Shareholder rights","Foss v. Harbottle","(1843) 2 Hare 461","Can a shareholder sue for a wrong done to the company?","Generally no. The company itself must sue, as decided by the majority.","The proper plaintiff rule and majority rule."),
+C(CO,"Personality","Lee v. Lee's Air Farming","[1961] AC 12","Can a controlling shareholder also be the company's employee?","Yes. The company and the man were separate persons.","Shows the reach of separate legal personality."),
+C(CO,"Personality","Macaura v. Northern Assurance","[1925] AC 619","Can a shareholder insure the company's property in his own name?","No. The assets belong to the company, so he had no insurable interest.","The other side of Salomon: owners do not own the company's assets.")
+];
+var PAGE=12,shown=PAGE,active="All",grid=document.getElementById("grid"),q=document.getElementById("q"),chips=document.getElementById("chips"),more=document.getElementById("more"),stat=document.getElementById("stat");
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var areas=["All"].concat(CASES.map(function(x){return x.a}).filter(function(v,i,a){return a.indexOf(v)===i}));
+areas.forEach(function(t){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t===active);b.onclick=function(){active=t;shown=PAGE;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.textContent===t)});render()};chips.appendChild(b)});
+function render(){var s=q.value.trim().toLowerCase();
+var list=CASES.filter(function(x){return(active==="All"||x.a===active)&&(!s||(x.n+" "+x.c+" "+x.a+" "+x.t+" "+x.i+" "+x.h+" "+x.w).toLowerCase().indexOf(s)>-1)});
+document.getElementById("count").textContent=CASES.length;
+var part=list.slice(0,shown);
+grid.innerHTML=part.length?part.map(function(x){return '<article class="card"><span class="tag">'+esc(x.a)+' &middot; '+esc(x.t)+'</span><h3>'+esc(x.n)+'</h3><span class="cite">'+esc(x.c)+'</span><dl><dt>Issue</dt><dd>'+esc(x.i)+'</dd><dt>Held</dt><dd>'+esc(x.h)+'</dd><dt>Why it matters</dt><dd>'+esc(x.w)+'</dd></dl></article>'}).join(""):'<p class="empty">No case notes match. Try a shorter search or choose All.</p>';
+stat.textContent=list.length?'Showing '+part.length+' of '+list.length+' case notes':'';
+more.hidden=list.length<=shown;more.textContent='Show more ('+(list.length-shown)+' left)'}
+more.onclick=function(){shown+=PAGE;render()};
+q.addEventListener("input",function(){shown=PAGE;render()});render();
+</script>
+</body>
+</html>
