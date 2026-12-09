@@ -59,13 +59,15 @@ nav a:hover{color:var(--accent)}
 .chip{font:600 14px var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
 .card .tag{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .card h3{font-size:21px}
 .card .cite{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .card dl{margin:0;display:grid;gap:8px}
 .card dt{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
 .card dd{margin:0;font-size:16px}
+.card .open-hint{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;color:var(--accent)}
 .morebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;color:var(--muted);font-size:14px}
 .morebar [hidden]{display:none}
 .empty{padding:28px;border:1px dashed var(--line);border-radius:6px;color:var(--muted)}
@@ -73,10 +75,27 @@ nav a:hover{color:var(--accent)}
 section.block{padding:30px 0}
 section.block>.wrap>h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
 .lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
+
+/* Case Reader Modal */
+dialog.reader{width:min(660px,calc(100% - 28px));max-height:86vh;overflow:auto;padding:0;border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:8px;background:var(--surface);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+dialog.reader::backdrop{background:rgba(10,16,14,.62);backdrop-filter:blur(2px)}
+.reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.reader-head .tag{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.reader-head h2{font-size:24px}
+.reader-head .cite{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.close-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;font:600 14px var(--body);cursor:pointer}
+.reader-body{padding:20px 22px;display:grid;gap:14px}
+.reader-body dt{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.reader-body dd{margin:4px 0 0;font-size:16px}
+.reader-note{padding:12px 14px;background:var(--bg);border-radius:6px;font-size:13.5px;color:var(--muted)}
+.reader-actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px 20px;border-top:1px solid var(--line);align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:6px;background:var(--accent);color:var(--on-accent);text-decoration:none;font:600 14px var(--body);border:0;cursor:pointer}
+.btn-secondary{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none;font:600 14px var(--body);border:1px solid var(--line);cursor:pointer}
+.reader-nav{margin-left:auto;display:flex;gap:8px}
 </style>
 <section class="block" id="cases"><div class="wrap">
 <h2>Case notes</h2>
-<p class="lead">Search by name or topic, or filter by area of law.</p>
+<p class="lead">Search by name or topic, or filter by area of law. Tap any card to open the study reader and full-text judgment lookup.</p>
 <div class="tools">
 <input id="q" type="search" placeholder="Search cases, e.g. Dosso, environment, Article 184" aria-label="Search case notes">
 <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
@@ -85,6 +104,33 @@ section.block>.wrap>h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
 <div class="morebar"><span id="stat"></span><button class="chip" id="more" type="button">Show more</button></div>
 <p class="note">Starter notes for revision. English, Indian and US cases are included because they are taught in Pakistani LLB courses. Always read the reported judgment before citing a case in an assignment, moot or court. Educational content only, not legal advice.</p>
 </div></section>
+
+<dialog class="reader" id="reader" aria-labelledby="r-title">
+  <div class="reader-head">
+    <div>
+      <span class="tag" id="r-tag"></span>
+      <h2 id="r-title"></h2>
+      <span class="cite" id="r-cite"></span>
+    </div>
+    <button class="close-btn" id="r-close" type="button" aria-label="Close case reader">Close</button>
+  </div>
+  <div class="reader-body">
+    <dl>
+      <div><dt>Issue</dt><dd id="r-issue"></dd></div>
+      <div style="margin-top:12px"><dt>Held</dt><dd id="r-held"></dd></div>
+      <div style="margin-top:12px"><dt>Why it matters</dt><dd id="r-why"></dd></div>
+    </dl>
+    <p class="reader-note"><strong>Full judgments:</strong> Rather than embedding lengthy full-text judgments directly on this page, use the link below to open the full text or citation search in a new tab. Check official court portals (such as the Supreme Court of Pakistan) or authorized law reporters for full-text verification.</p>
+  </div>
+  <div class="reader-actions">
+    <button class="btn-secondary" id="r-copy" type="button">Copy citation</button>
+    <a class="btn-primary" id="r-fulltext" href="#" target="_blank" rel="noopener noreferrer">Find full judgment</a>
+    <div class="reader-nav">
+      <button class="btn-secondary" id="r-prev" type="button">Prev</button>
+      <button class="btn-secondary" id="r-next" type="button">Next</button>
+    </div>
+  </div>
+</dialog>
 
 <style>
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
@@ -122,6 +168,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;colo
 <p>This site is the student branch of Jakhro Law Associates, started in the first year of an LLB. Writing a case note is the fastest way to learn a judgment, so every note here doubles as revision.</p>
 <p>Notes follow one pattern: what the dispute was, what the court decided and why it matters. They stay short enough to read before a lecture.</p>
 <p>Founder: <strong>Hameedullah Jakhro</strong>, LLB student.</p>
+<p>Visit <a href="https://kjla.pk/homepage-main/kjla/" target="_blank" rel="noopener noreferrer"><strong>Jakhro Law Associates</strong></a> for more legal advice.</p>
 <p>To suggest a case, report a mistake or ask about study notes, email <a href="mailto:jakhrohameedjk@gmail.com"><strong>jakhrohameedjk@gmail.com</strong></a> or message on <a href="https://wa.me/923184435407" rel="noopener"><strong>WhatsApp: 0318 4435407</strong></a>.</p>
 </div>
 <aside class="panel"><h3>How the site works</h3>
@@ -194,14 +241,51 @@ C(CO,"Personality","Lee v. Lee's Air Farming","[1961] AC 12","Can a controlling 
 C(CO,"Personality","Macaura v. Northern Assurance","[1925] AC 619","Can a shareholder insure the company's property in his own name?","No. The assets belong to the company, so he had no insurable interest.","The other side of Salomon: owners do not own the company's assets.")
 ];
 var PAGE=12,shown=PAGE,active="All",grid=document.getElementById("grid"),q=document.getElementById("q"),chips=document.getElementById("chips"),more=document.getElementById("more"),stat=document.getElementById("stat");
+var reader=document.getElementById("reader"),rTag=document.getElementById("r-tag"),rTitle=document.getElementById("r-title"),rCite=document.getElementById("r-cite"),rIssue=document.getElementById("r-issue"),rHeld=document.getElementById("r-held"),rWhy=document.getElementById("r-why"),rCopy=document.getElementById("r-copy"),rFull=document.getElementById("r-fulltext"),rPrev=document.getElementById("r-prev"),rNext=document.getElementById("r-next"),rClose=document.getElementById("r-close");
+var currentList=[],currentIndex=-1;
+
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function openCase(idx){
+  if(idx<0||idx>=currentList.length)return;
+  currentIndex=idx;
+  var x=currentList[idx];
+  rTag.textContent=x.a+" · "+x.t;
+  rTitle.textContent=x.n;
+  rCite.textContent=x.c;
+  rIssue.textContent=x.i;
+  rHeld.textContent=x.h;
+  rWhy.textContent=x.w;
+  rCopy.textContent="Copy citation";
+  rFull.href="https://www.google.com/search?q="+encodeURIComponent(x.n+" "+x.c+" judgment");
+  rPrev.disabled=idx===0;
+  rNext.disabled=idx===currentList.length-1;
+  if(typeof reader.showModal==="function"){if(!reader.open)reader.showModal();}
+}
+rClose.onclick=function(){if(reader.open)reader.close()};
+rPrev.onclick=function(){openCase(currentIndex-1)};
+rNext.onclick=function(){openCase(currentIndex+1)};
+rCopy.onclick=function(){
+  if(currentIndex<0)return;
+  var x=currentList[currentIndex];
+  var text=x.n+", "+x.c;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){rCopy.textContent="Copied"}).catch(function(){rCopy.textContent=text});
+  }else{rCopy.textContent=text}
+};
+
 var areas=["All"].concat(CASES.map(function(x){return x.a}).filter(function(v,i,a){return a.indexOf(v)===i}));
 areas.forEach(function(t){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t===active);b.onclick=function(){active=t;shown=PAGE;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.textContent===t)});render()};chips.appendChild(b)});
 function render(){var s=q.value.trim().toLowerCase();
 var list=CASES.filter(function(x){return(active==="All"||x.a===active)&&(!s||(x.n+" "+x.c+" "+x.a+" "+x.t+" "+x.i+" "+x.h+" "+x.w).toLowerCase().indexOf(s)>-1)});
+currentList=list;
 document.getElementById("count").textContent=CASES.length;
 var part=list.slice(0,shown);
-grid.innerHTML=part.length?part.map(function(x){return '<article class="card"><span class="tag">'+esc(x.a)+' &middot; '+esc(x.t)+'</span><h3>'+esc(x.n)+'</h3><span class="cite">'+esc(x.c)+'</span><dl><dt>Issue</dt><dd>'+esc(x.i)+'</dd><dt>Held</dt><dd>'+esc(x.h)+'</dd><dt>Why it matters</dt><dd>'+esc(x.w)+'</dd></dl></article>'}).join(""):'<p class="empty">No case notes match. Try a shorter search or choose All.</p>';
+grid.innerHTML=part.length?part.map(function(x,i){return '<article class="card" tabindex="0" data-idx="'+i+'" role="button" aria-label="'+esc(x.n)+', '+esc(x.c)+'"><span class="tag">'+esc(x.a)+' &middot; '+esc(x.t)+'</span><h3>'+esc(x.n)+'</h3><span class="cite">'+esc(x.c)+'</span><dl><dt>Issue</dt><dd>'+esc(x.i)+'</dd><dt>Held</dt><dd>'+esc(x.h)+'</dd><dt>Why it matters</dt><dd>'+esc(x.w)+'</dd></dl><span class="open-hint">Open reader &amp; judgment lookup &rarr;</span></article>'}).join(""):'<p class="empty">No case notes match. Try a shorter search or choose All.</p>';
+[].forEach.call(grid.querySelectorAll(".card"),function(card){
+  var idx=Number(card.getAttribute("data-idx"));
+  card.onclick=function(){openCase(idx)};
+  card.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openCase(idx)}};
+});
 stat.textContent=list.length?'Showing '+part.length+' of '+list.length+' case notes':'';
 more.hidden=list.length<=shown;more.textContent='Show more ('+(list.length-shown)+' left)'}
 more.onclick=function(){shown+=PAGE;render()};
